@@ -1,6 +1,6 @@
 # Babcock University Time Table System
 
-A Java desktop application for building a university timetable from courses, venues and lecturers. It uses a Swing GUI, checks for scheduling clashes, and exports the timetable to Excel (.xlsx) and PDF.
+A Java desktop application for building a university timetable from courses, venues and lecturers. It uses a Swing GUI, checks for scheduling clashes, and exports the timetable to Excel (.xlsx) and PDF.To check the code, go to the master branch.
 
 ## Features
 - Add and manage **lecturers**, **venues** (with capacity) and **courses** (each linked to a lecturer)
