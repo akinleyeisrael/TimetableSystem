@@ -32,13 +32,13 @@ import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
  */
 public class TimetableSystem extends JFrame {
 
-    // ---------- Template settings (edit to match your Babcock template) ----------
+    // template building block
     static final String UNIVERSITY = "BABCOCK UNIVERSITY";
     static final String SUBTITLE = "Ilishan-Remo, Ogun State, Nigeria";
     static final String[] DAYS = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday"};
     static final int FIRST_HOUR = 7;      // first slot starts 7:00
     static final int SLOTS = 11;          // 7:00 - 18:00, one-hour slots
-    // ---------- Model ----------
+    // models
     record Lecturer(String name) { public String toString() { return name; } }
     record Venue(String name, int capacity) { public String toString() { return name; } }
     record Course(String code, String title, Lecturer lecturer) {
@@ -56,7 +56,7 @@ public class TimetableSystem extends JFrame {
     private final List<Course> courses = new ArrayList<>();
     private final List<Entry> entries = new ArrayList<>();
 
-    // ---------- GUI ----------
+ 
     private final DefaultTableModel lecModel = new DefaultTableModel(new String[]{"Lecturer"}, 0);
     private final DefaultTableModel venModel = new DefaultTableModel(new String[]{"Venue", "Capacity"}, 0);
     private final DefaultTableModel couModel = new DefaultTableModel(new String[]{"Code", "Title", "Lecturer"}, 0);
@@ -93,7 +93,7 @@ public class TimetableSystem extends JFrame {
         refreshAll();
     }
 
-    // =============== Panels ===============
+
     private JPanel lecturerPanel() {
         JTextField name = new JTextField(20);
         JButton add = new JButton("Add Lecturer");
@@ -228,7 +228,7 @@ public class TimetableSystem extends JFrame {
         return p;
     }
 
-    // =============== Logic ===============
+
     private void addEntry() {
         Course c = (Course) schCourseBox.getSelectedItem();
         Venue v = (Venue) schVenueBox.getSelectedItem();
@@ -305,7 +305,7 @@ public class TimetableSystem extends JFrame {
         refreshAll();
     }
 
-    // =============== Export ===============
+ 
     private File choose(String ext, String desc) {
         JFileChooser fc = new JFileChooser();
         fc.setSelectedFile(new File("Babcock_TimeTable." + ext));
